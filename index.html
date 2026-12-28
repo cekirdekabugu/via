@@ -2367,17 +2367,20 @@ var _a;
     S.ix[k] = Math.min(Math.max(S.ix[k] || 0, 0), l.length - 1);
     return l[S.ix[k]];
   }, kaydet2 = function() {
+    if (KILIT) return;
     bekle = true;
     durum("Kaydediliyor…");
     clearTimeout(kt);
     kt = setTimeout(yazdirVeri, BULUT ? 700 : 250);
   }, degis2 = function(f, yaz = true) {
+    if (KILIT) return;
     gecmis.push(JSON.stringify(D));
     if (gecmis.length > 60) gecmis.shift();
     f();
     kaydet2();
     if (yaz) ciz2();
   }, git2 = function(b) {
+    if (KILIT && !BOL.some((x) => x[0] === b)) return;
     S.yonA = null;
     S.hedef = null;
     S.foto = null;
@@ -3413,6 +3416,7 @@ precision highp float;uniform vec2 SZ;float yvr(float x){return floor(x+.5);}vec
   }
   async function yukle(ds, sec) {
     var _a2;
+    if (KILIT) return;
     if (ds.length) mesaj("Görsel yükleniyor…");
     const yn = sec == null ? void 0 : sec.f;
     if (yn) sec = "nokta";
@@ -4559,6 +4563,15 @@ precision highp float;uniform vec2 SZ;float yvr(float x){return floor(x+.5);}vec
     yazdir: () => print(),
     syf: (v) => $("ktg").scrollBy({ left: v * ($("ktg").querySelector(".sy").offsetWidth + 24), behavior: "smooth" })
   };
+  const IZLE = "git gec sah oda tur hmod tam daire suz plan cephe buyut galdon nk _nk nkGec nkSag nkKapat yazdir syf".split(" ");
+  if (KILIT) {
+    for (const a of Object.keys(K)) if (!IZLE.includes(a)) K[a] = () => {
+    };
+    for (const i of ["fg", "fy"]) {
+      $(i).onchange = null;
+      $(i).disabled = true;
+    }
+  }
   document.addEventListener("click", (e) => {
     var _a2;
     const b = e.target.closest("[data-a]");
@@ -4574,14 +4587,14 @@ precision highp float;uniform vec2 SZ;float yvr(float x){return floor(x+.5);}vec
   document.addEventListener("input", (e) => {
     var _a2;
     const f = (_a2 = e.target.dataset) == null ? void 0 : _a2.f;
-    if (f !== "s.aci") return;
+    if (KILIT || f !== "s.aci") return;
     canli = { id: sahne2().id, v: { [f.slice(2)]: +e.target.value } };
     panoC2();
   });
   document.addEventListener("change", (e) => {
     var _a2, _b;
     const f = (_a2 = e.target.dataset) == null ? void 0 : _a2.f;
-    if (!f) return;
+    if (!f || KILIT) return;
     canli = null;
     const [t, k] = f.split("."), i = e.target.dataset.i, s = sahne2(), o = t === "d" ? D_(i || S.daire) : t === "k" ? (_b = D.kat[+i]) != null ? _b : {} : t === "y" ? kon().nok.find((n) => n.id === i) : t === "n" ? s == null ? void 0 : s.nok.find((n) => n.id === S.sec) : t === "s" ? s : t === "g" ? D.gecis : D;
     if (!o) return;
